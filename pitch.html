@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duri — Investor Pitch Deck</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌵</text></svg>">
+  <style>
+    :root {
+      --font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      --green-dark: #1B4332;
+      --green-mid: #2D6A4F;
+      --green-bright: #40916C;
+      --green-light: #52B788;
+      --green-pale: #95D5B2;
+      --green-wash: #D8F3DC;
+      --sand: #C8A96E;
+      --sand-light: #F4E4C1;
+      --white: #FFFFFF;
+      --off-white: #F4F8F5;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: #0A0F0D;
+      color: white;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* NAVIGATION DOTS */
+    .nav-dots {
+      position: fixed; right: 24px; top: 50%; transform: translateY(-50%);
+      z-index: 200;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: all 250ms ease;
+    }
+    .dot.active { background: var(--green-light); transform: scale(1.4); }
+    .dot:hover { background: rgba(255,255,255,0.6); }
+
+    /* SLIDE ENGINE */
+    .slides { width: 100vw; }
+    .slide {
+      width: 100vw; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      padding: 60px 80px;
+    }
+    .slide-inner { position: relative; z-index: 2; width: 100%; max-width: 1200px; }
+
+    /* SLIDE COUNTER */
+    .counter {
+      position: absolute; bottom: 32px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.35); text-transform: uppercase;
+      z-index: 10;
+    }
+
+    /* BG HELPERS */
+    .bg-photo {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+    }
+    .bg-overlay {
+      position: absolute; inset: 0;
+      background: rgba(10,15,13,0.72);
+    }
+    .bg-gradient-green {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 100%);
+    }
+    .bg-dark { background: #0A0F0D; }
+
+    /* ===================== */
+    /* SLIDE 1: TITLE */
+    /* ===================== */
+    #s1 {
+      background: var(--green-dark);
+      text-align: center;
+    }
+    #s1::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 60%, rgba(82,183,136,0.18) 0%, transparent 70%);
+    }
+    .s1-emoji { font-size: 80px; margin-bottom: 28px; display: block; }
+    .s1-name {
+      font-size: clamp(64px, 10vw, 120px);
+      font-weight: 900; letter-spacing: -4px; line-height: 1;
+      color: white; margin-bottom: 16px;
+    }
+    .s1-tagline {
+      font-size: clamp(18px, 2.5vw, 28px);
+      font-weight: 400; color: rgba(255,255,255,0.65);
+      letter-spacing: -0.3px; margin-bottom: 48px;
+    }
+    .s1-target {
+      display: inline-flex; gap: 32px; flex-wrap: wrap; justify-content: center;
+    }
+    .s1-pill {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 100px;
+      padding: 10px 22px;
+      font-size: 14px; font-weight: 600; color: var(--green-pale);
+    }
+
+    /* ===================== */
+    /* SLIDE 2: PROBLEM */
+    /* ===================== */
+    #s2 { background: #0A0F0D; }
+    .problem-statement {
+      font-size: clamp(36px, 5.5vw, 72px);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -2.5px; margin-bottom: 48px;
+    }
+    .problem-statement em { font-style: normal; color: var(--green-light); }
+    .problem-facts {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .fact {
+      border-left: 3px solid var(--green-bright);
+      padding-left: 20px;
+    }
+    .fact .num {
+      font-size: 38px; font-weight: 900;
+      color: var(--green-pale);
+      letter-spacing: -1.5px; line-height: 1;
+      display: block; margin-bottom: 6px;
+    }
+    .fact .desc { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+
+    /* ===================== */
+    /* SLIDE 3: MARKET */
+    /* ===================== */
+    #s3 {
+      background: #0A0F0D;
+    }
+    #s3 .bg-photo {
+      background-image: url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1600&auto=format&fit=crop&q=80');
+      opacity: 0.18;
+    }
+    .market-hero {
+      font-size: clamp(28px, 4vw, 52px);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -2px; margin-bottom: 56px;
+      max-width: 700px;
+    }
+    .market-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 48px; align-items: center;
+    }
+    .tam-chart { }
+    .circle-container {
+      display: flex; flex-direction: column;
+      gap: 12px;
+    }
+    .circle-row {
+      display: flex; align-items: center; gap: 16px;
+    }
+    .circle-bar {
+      height: 44px; border-radius: 8px;
+      display: flex; align-items: center; padding: 0 16px;
+      font-size: 14px; font-weight: 700; color: white;
+    }
+    .tam { width: 100%; background: rgba(82,183,136,0.25); border: 1px solid rgba(82,183,136,0.4); }
+    .sam { width: 68%; background: rgba(82,183,136,0.4); border: 1px solid rgba(82,183,136,0.6); }
+    .som { width: 36%; background: var(--green-bright); }
+    .circle-label { font-size: 13px; color: rgba(255,255,255,0.55); width: 80px; flex-shrink: 0; }
+    .circle-amount { font-size: 22px; font-weight: 800; color: white; width: 80px; }
+    .market-bullets {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .market-bullets li {
+      font-size: 16px; color: rgba(255,255,255,0.75);
+      padding-left: 24px; position: relative; line-height: 1.5;
+    }
+    .market-bullets li::before {
+      content: '→'; position: absolute; left: 0;
+      color: var(--green-light); font-weight: 700;
+    }
+
+    /* ===================== */
+    /* SLIDE 4: SOLUTION */
+    /* ===================== */
+    #s4 { background: var(--green-dark); }
+    #s4::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&auto=format&fit=crop&q=80') right center / 45% no-repeat;
+      opacity: 0.2;
+    }
+    .solution-label {
+      font-size: 13px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--green-pale);
+      margin-bottom: 16px; display: block;
+    }
+    .solution-hero {
+      font-size: clamp(40px, 6vw, 80px);
+      font-weight: 900; line-height: 1.05;
+      letter-spacing: -3px; max-width: 700px;
+      margin-bottom: 48px;
+    }
+    .solution-hero em { font-style: normal; color: var(--green-pale); }
+    .three-pillars {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .pillar-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 16px; padding: 24px 20px;
+    }
+    .pillar-card .icon { font-size: 32px; margin-bottom: 12px; }
+    .pillar-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .pillar-card p { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.5; }
+
+    /* ===================== */
+    /* SLIDE 5: PRODUCT */
+    /* ===================== */
+    #s5 { background: #0A0F0D; }
+    .product-flow {
+      display: flex; align-items: flex-start;
+      gap: 0; margin-top: 8px;
+      position: relative;
+    }
+    .product-flow::before {
+      content: '';
+      position: absolute; top: 32px; left: 32px; right: 32px; height: 2px;
+      background: linear-gradient(to right, var(--green-bright), var(--green-pale));
+      z-index: 0;
+    }
+    .flow-step {
+      flex: 1; text-align: center;
+      padding: 0 12px; position: relative; z-index: 1;
+    }
+    .flow-num {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--green-mid);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 900;
+      margin: 0 auto 20px;
+      border: 3px solid var(--green-pale);
+    }
+    .flow-step h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    .flow-step p { font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.5; }
+    .product-headline {
+      font-size: clamp(32px, 4.5vw, 60px);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -2px; margin-bottom: 48px;
+    }
+    .product-headline em { font-style: normal; color: var(--green-light); }
+
+    /* ===================== */
+    /* SLIDE 6: TRACTION */
+    /* ===================== */
+    #s6 {
+      background: #0A0F0D;
+    }
+    #s6 .bg-photo {
+      background-image: url('https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1600&auto=format&fit=crop&q=80');
+      opacity: 0.12;
+    }
+    .traction-num {
+      font-size: clamp(80px, 12vw, 160px);
+      font-weight: 900; line-height: 0.9;
+      letter-spacing: -6px;
+      color: var(--green-light);
+      display: block; margin-bottom: 16px;
+    }
+    .traction-sub {
+      font-size: clamp(18px, 2.5vw, 28px);
+      font-weight: 700; color: rgba(255,255,255,0.85);
+      margin-bottom: 48px;
+    }
+    .traction-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .traction-card {
+      background: rgba(82,183,136,0.1);
+      border: 1px solid rgba(82,183,136,0.25);
+      border-radius: 14px; padding: 20px;
+    }
+    .traction-card .t-num {
+      font-size: 32px; font-weight: 900;
+      color: var(--green-pale);
+      letter-spacing: -1px; display: block;
+    }
+    .traction-card .t-label { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.4; }
+
+    /* ===================== */
+    /* SLIDE 7: BIZ MODEL */
+    /* ===================== */
+    #s7 { background: var(--green-dark); }
+    #s7::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 100% 50%, rgba(82,183,136,0.12) 0%, transparent 60%);
+    }
+    .bm-headline {
+      font-size: clamp(32px, 4.5vw, 58px);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -2px; margin-bottom: 48px;
+      max-width: 560px;
+    }
+    .revenue-bars {
+      display: flex; flex-direction: column; gap: 20px;
+      max-width: 700px;
+    }
+    .rev-row { }
+    .rev-label {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 8px;
+    }
+    .rev-name { font-size: 15px; font-weight: 600; }
+    .rev-pct { font-size: 15px; font-weight: 800; color: var(--green-pale); }
+    .rev-bar-bg {
+      height: 12px; background: rgba(255,255,255,0.1);
+      border-radius: 100px; overflow: hidden;
+    }
+    .rev-bar {
+      height: 100%; border-radius: 100px;
+      background: linear-gradient(to right, var(--green-bright), var(--green-pale));
+    }
+    .rev-desc { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 5px; }
+
+    /* ===================== */
+    /* SLIDE 8: UNIT ECON */
+    /* ===================== */
+    #s8 { background: #0A0F0D; }
+    .ue-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center;
+    }
+    .ue-ratio {
+      text-align: center;
+    }
+    .ue-fraction {
+      display: flex; align-items: center; justify-content: center;
+      gap: 12px; margin-bottom: 20px;
+    }
+    .ue-top, .ue-bottom {
+      font-size: clamp(48px, 7vw, 96px);
+      font-weight: 900; letter-spacing: -3px; line-height: 1;
+    }
+    .ue-top { color: var(--green-light); }
+    .ue-bottom { color: rgba(255,255,255,0.4); }
+    .ue-divider {
+      font-size: 64px; font-weight: 200;
+      color: rgba(255,255,255,0.3); line-height: 1;
+    }
+    .ue-label {
+      font-size: 16px; font-weight: 700;
+      color: rgba(255,255,255,0.75); text-align: center;
+    }
+    .ue-metrics { display: flex; flex-direction: column; gap: 20px; }
+    .ue-metric {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 20px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .ue-metric-name { font-size: 14px; color: rgba(255,255,255,0.6); }
+    .ue-metric-val { font-size: 20px; font-weight: 800; color: var(--green-pale); }
+    .ue-headline {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 800; letter-spacing: -1.5px; margin-bottom: 36px;
+    }
+    .ue-headline em { font-style: normal; color: var(--green-light); }
+
+    /* ===================== */
+    /* SLIDE 9: ASK */
+    /* ===================== */
+    #s9 { background: var(--green-dark); }
+    #s9 .bg-photo {
+      background-image: url('https://images.unsplash.com/photo-1500673922987-e212871fec22?w=1400&auto=format&fit=crop&q=80');
+      opacity: 0.1;
+    }
+    .ask-headline {
+      font-size: clamp(36px, 5.5vw, 72px);
+      font-weight: 900; line-height: 1.05;
+      letter-spacing: -3px; margin-bottom: 48px;
+    }
+    .ask-headline em { font-style: normal; color: var(--green-pale); }
+    .use-of-funds {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 16px; margin-bottom: 48px;
+    }
+    .fund-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px; padding: 20px 16px; text-align: center;
+    }
+    .fund-pct {
+      font-size: 36px; font-weight: 900;
+      color: var(--green-pale); letter-spacing: -1.5px;
+      display: block; margin-bottom: 6px;
+    }
+    .fund-label { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.4; }
+    .investors-target {
+      display: flex; gap: 16px; flex-wrap: wrap;
+    }
+    .inv-pill {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 100px;
+      padding: 8px 18px;
+      font-size: 13px; font-weight: 600;
+      color: rgba(255,255,255,0.8);
+    }
+
+    /* ===================== */
+    /* SLIDE 10: LESSONS */
+    /* ===================== */
+    #s10 { background: #0A0F0D; }
+    .lessons-headline {
+      font-size: clamp(32px, 4.5vw, 56px);
+      font-weight: 800; letter-spacing: -2px; line-height: 1.1;
+      margin-bottom: 48px;
+    }
+    .lessons-headline em { font-style: normal; color: var(--green-light); }
+    .lessons-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .lesson {
+      padding: 20px 24px;
+      background: rgba(255,255,255,0.04);
+      border-left: 3px solid var(--green-bright);
+      border-radius: 0 12px 12px 0;
+    }
+    .lesson-num {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--green-pale);
+      margin-bottom: 8px; display: block;
+    }
+    .lesson h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .lesson p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.55; }
+
+    /* KEYBOARD NAV */
+    .kb-hint {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      font-size: 12px; color: rgba(255,255,255,0.3); letter-spacing: 0.06em;
+      z-index: 200; display: flex; gap: 12px; align-items: center;
+    }
+    .key {
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 4px; padding: 3px 8px;
+      font-size: 11px; font-weight: 600;
+      background: rgba(255,255,255,0.07);
+    }
+
+    @media (max-width: 768px) {
+      .slide { padding: 60px 28px 80px; }
+      .problem-facts { grid-template-columns: 1fr; }
+      .three-pillars { grid-template-columns: 1fr; }
+      .market-layout { grid-template-columns: 1fr; }
+      .ue-layout { grid-template-columns: 1fr; }
+      .use-of-funds { grid-template-columns: repeat(2,1fr); }
+      .traction-grid { grid-template-columns: repeat(2,1fr); }
+      .lessons-grid { grid-template-columns: 1fr; }
+      .nav-dots { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION DOTS -->
+  <div class="nav-dots" id="navDots">
+    <div class="dot active" data-slide="1"></div>
+    <div class="dot" data-slide="2"></div>
+    <div class="dot" data-slide="3"></div>
+    <div class="dot" data-slide="4"></div>
+    <div class="dot" data-slide="5"></div>
+    <div class="dot" data-slide="6"></div>
+    <div class="dot" data-slide="7"></div>
+    <div class="dot" data-slide="8"></div>
+    <div class="dot" data-slide="9"></div>
+    <div class="dot" data-slide="10"></div>
+  </div>
+
+  <!-- KEYBOARD HINT -->
+  <div class="kb-hint">
+    <span class="key">↑</span> <span class="key">↓</span> Navigate
+    <span style="margin: 0 4px;">·</span>
+    <span class="key">←</span> <span class="key">→</span> Also works
+  </div>
+
+  <!-- SLIDES -->
+  <div class="slides">
+
+    <!-- SLIDE 1: TITLE -->
+    <div class="slide" id="s1">
+      <div class="slide-inner" style="text-align:center">
+        <span class="s1-emoji">🌵</span>
+        <div class="s1-name">Duri</div>
+        <div class="s1-tagline">Resilience through roots. Climate-proof farming for 7M Indonesians.</div>
+        <div class="s1-target">
+          <div class="s1-pill">🇮🇩 Indonesia · NTB/NTT</div>
+          <div class="s1-pill">🌾 AgriTech · Climate Resilience</div>
+          <div class="s1-pill">💬 WhatsApp-Native Platform</div>
+          <div class="s1-pill">🌱 Seed Round · $700K</div>
+        </div>
+      </div>
+      <div class="counter">01 / 10</div>
+    </div>
+
+    <!-- SLIDE 2: THE PROBLEM -->
+    <div class="slide bg-dark" id="s2">
+      <div class="slide-inner">
+        <div class="problem-statement">
+          <em>7 million farmers.</em><br>
+          Drought every year.<br>
+          Zero affordable fix.
+        </div>
+        <div class="problem-facts">
+          <div class="fact">
+            <span class="num">40%</span>
+            <p class="desc">Average crop loss during NTT dry season for banana smallholders</p>
+          </div>
+          <div class="fact">
+            <span class="num">Rp 40M</span>
+            <p class="desc">Cost of irrigation infrastructure — 20 years of net farm income</p>
+          </div>
+          <div class="fact">
+            <span class="num">&lt;12%</span>
+            <p class="desc">Sustained adoption rate of current NGO drought interventions</p>
+          </div>
+        </div>
+      </div>
+      <div class="counter">02 / 10</div>
+    </div>
+
+    <!-- SLIDE 3: MARKET -->
+    <div class="slide" id="s3">
+      <div class="bg-photo"></div>
+      <div class="slide-inner">
+        <div class="market-hero">
+          A $4.2B market.<br>
+          Currently served by<br>
+          <span style="color: var(--green-light)">nobody.</span>
+        </div>
+        <div class="market-layout">
+          <div class="circle-container">
+            <div class="circle-row">
+              <div class="circle-label" style="font-size:12px;color:rgba(255,255,255,0.5)">TAM</div>
+              <div style="flex:1">
+                <div class="circle-bar tam">Indonesian smallholder drought resilience</div>
+              </div>
+              <div class="circle-amount">$4.2B</div>
+            </div>
+            <div class="circle-row">
+              <div class="circle-label" style="font-size:12px;color:rgba(255,255,255,0.5)">SAM</div>
+              <div style="flex:1">
+                <div class="circle-bar sam">NTB/NTT banana farmers in cooperatives</div>
+              </div>
+              <div class="circle-amount">$280M</div>
+            </div>
+            <div class="circle-row">
+              <div class="circle-label" style="font-size:12px;color:rgba(255,255,255,0.5)">SOM</div>
+              <div style="flex:1">
+                <div class="circle-bar som">Year 3 reachable segment</div>
+              </div>
+              <div class="circle-amount">$42M</div>
+            </div>
+          </div>
+          <ul class="market-bullets">
+            <li>340,000 households in target cooperatives, mobile-ready today</li>
+            <li>Indonesian Ministry of Agriculture actively seeking private-sector agri-tech pilots</li>
+            <li>BMKG (Indonesia Met Agency) flagging 3 consecutive below-average rainfall years</li>
+            <li>Carbon credit market adds non-linear upside from Year 3 data licensing</li>
+          </ul>
+        </div>
+      </div>
+      <div class="counter">03 / 10</div>
+    </div>
+
+    <!-- SLIDE 4: SOLUTION -->
+    <div class="slide" id="s4">
+      <div class="slide-inner">
+        <span class="solution-label">The Insight</span>
+        <div class="solution-hero">
+          Cactus has survived drought<br>for <em>40 million years.</em><br>
+          Your farm can too.
+        </div>
+        <div class="three-pillars">
+          <div class="pillar-card">
+            <div class="icon">📲</div>
+            <h3>WhatsApp Advisory</h3>
+            <p>Seasonal guidance in Bahasa + regional dialects. No app download. Works on 2G. Agronomist response in 24h on paid tier.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="icon">🌱</div>
+            <h3>Rp 185K Starter Kit</h3>
+            <p>Spineless Opuntia cuttings, Agave seedlings, planting guide, soil amendment. Arrives at cooperative door in 5 days.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="icon">🤝</div>
+            <h3>Cooperative Dashboard</h3>
+            <p>Group adoption tracking, bulk-buy discounts, NGO impact reporting export. One dashboard per Kelompok Tani, up to 80 households.</p>
+          </div>
+        </div>
+      </div>
+      <div class="counter">04 / 10</div>
+    </div>
+
+    <!-- SLIDE 5: PRODUCT FLOW -->
+    <div class="slide bg-dark" id="s5">
+      <div class="slide-inner">
+        <div class="product-headline">
+          Join. Plant. Propagate.<br>
+          <em>The farm distributes itself.</em>
+        </div>
+        <div class="product-flow">
+          <div class="flow-step">
+            <div class="flow-num">01</div>
+            <h3>Cooperative Enrolls</h3>
+            <p>WhatsApp message to all households within 24 hours of signup</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">02</div>
+            <h3>Kit Delivered</h3>
+            <p>To cooperative collection point within 5 days. Variety matched to local soil</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">03</div>
+            <h3>Season Guide</h3>
+            <p>Weekly WhatsApp messages. Photo-based pest diagnosis. 24h agronomist access</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">04</div>
+            <h3>Month 8</h3>
+            <p>Opuntia produces surplus cuttings. Farmer becomes local seed source</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">05</div>
+            <h3>Cactus Pear</h3>
+            <p>Rp 800K–1.4M/year secondary income. Permanent drought buffer. Self-replicating</p>
+          </div>
+        </div>
+      </div>
+      <div class="counter">05 / 10</div>
+    </div>
+
+    <!-- SLIDE 6: TRACTION -->
+    <div class="slide" id="s6">
+      <div class="bg-photo"></div>
+      <div class="slide-inner">
+        <span class="traction-num">5,000</span>
+        <div class="traction-sub">households targeted in first 12 months. Pilot approval secured with 3 Kelompok Tani cooperatives in NTT.</div>
+        <div class="traction-grid">
+          <div class="traction-card">
+            <span class="t-num">3</span>
+            <p class="t-label">Cooperative partnerships signed for pilot launch (NTT, 2026)</p>
+          </div>
+          <div class="traction-card">
+            <span class="t-num">+35%</span>
+            <p class="t-label">Topsoil moisture retention in comparable Moroccan/Mexican Opuntia trials</p>
+          </div>
+          <div class="traction-card">
+            <span class="t-num">IPB</span>
+            <p class="t-label">Bogor Agricultural University agronomy partnership for local variety validation</p>
+          </div>
+          <div class="traction-card">
+            <span class="t-num">MoA</span>
+            <p class="t-label">Indonesian Ministry of Agriculture pilot programme letter of support obtained</p>
+          </div>
+          <div class="traction-card">
+            <span class="t-num">GIZ</span>
+            <p class="t-label">Informal grant discussion opened for Year 1 co-funding via GIZ Indonesia</p>
+          </div>
+          <div class="traction-card">
+            <span class="t-num">0</span>
+            <p class="t-label">App downloads required. Platform runs entirely on existing WhatsApp infrastructure</p>
+          </div>
+        </div>
+      </div>
+      <div class="counter">06 / 10</div>
+    </div>
+
+    <!-- SLIDE 7: BIZ MODEL -->
+    <div class="slide" id="s7">
+      <div class="slide-inner">
+        <div class="bm-headline">
+          Four revenue streams.<br>
+          Each one compounds.
+        </div>
+        <div class="revenue-bars">
+          <div class="rev-row">
+            <div class="rev-label">
+              <span class="rev-name">🌱 Starter Kit Sales</span>
+              <span class="rev-pct">52%</span>
+            </div>
+            <div class="rev-bar-bg"><div class="rev-bar" style="width:52%"></div></div>
+            <p class="rev-desc">Rp 185,000 per household kit · 38% margin · 8,000 units Year 1 target</p>
+          </div>
+          <div class="rev-row">
+            <div class="rev-label">
+              <span class="rev-name">💬 Advisory Subscriptions</span>
+              <span class="rev-pct">24%</span>
+            </div>
+            <div class="rev-bar-bg"><div class="rev-bar" style="width:24%"></div></div>
+            <p class="rev-desc">Rp 15,000/month per household · Free tier permanent · Paid tier unlocks 24h agronomist</p>
+          </div>
+          <div class="rev-row">
+            <div class="rev-label">
+              <span class="rev-name">🤝 Cooperative Dashboards</span>
+              <span class="rev-pct">16%</span>
+            </div>
+            <div class="rev-bar-bg"><div class="rev-bar" style="width:16%"></div></div>
+            <p class="rev-desc">Rp 500,000/month per Kelompok Tani · B2B · Covers 20–80 households per dashboard</p>
+          </div>
+          <div class="rev-row">
+            <div class="rev-label">
+              <span class="rev-name">📊 Impact Data Licensing</span>
+              <span class="rev-pct">8%</span>
+            </div>
+            <div class="rev-bar-bg"><div class="rev-bar" style="width:8%"></div></div>
+            <p class="rev-desc">Climate resilience data · Agricultural insurers · Carbon credit verifiers · Rp 1.2B/year at scale</p>
+          </div>
+        </div>
+      </div>
+      <div class="counter">07 / 10</div>
+    </div>
+
+    <!-- SLIDE 8: UNIT ECONOMICS -->
+    <div class="slide bg-dark" id="s8">
+      <div class="slide-inner">
+        <div class="ue-layout">
+          <div>
+            <div class="ue-headline">The math that<br><em>matters.</em></div>
+            <div class="ue-metrics">
+              <div class="ue-metric">
+                <span class="ue-metric-name">CAC per household</span>
+                <span class="ue-metric-val">Rp 42,000</span>
+              </div>
+              <div class="ue-metric">
+                <span class="ue-metric-name">LTV (3-year)</span>
+                <span class="ue-metric-val">Rp 380,000</span>
+              </div>
+              <div class="ue-metric">
+                <span class="ue-metric-name">Gross margin (blended)</span>
+                <span class="ue-metric-val">54%</span>
+              </div>
+              <div class="ue-metric">
+                <span class="ue-metric-name">Break-even on kit</span>
+                <span class="ue-metric-val">14 months</span>
+              </div>
+              <div class="ue-metric">
+                <span class="ue-metric-name">Secondary income from Year 2</span>
+                <span class="ue-metric-val">Rp 1.1M/yr</span>
+              </div>
+            </div>
+          </div>
+          <div class="ue-ratio">
+            <div class="ue-fraction">
+              <span class="ue-top">9</span>
+              <span class="ue-divider">:</span>
+              <span class="ue-bottom">1</span>
+            </div>
+            <div class="ue-label">LTV : CAC<br><span style="font-weight:400;font-size:14px;color:rgba(255,255,255,0.5)">Best-in-class for emerging-market AgriTech</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="counter">08 / 10</div>
+    </div>
+
+    <!-- SLIDE 9: THE ASK -->
+    <div class="slide" id="s9">
+      <div class="bg-photo"></div>
+      <div class="slide-inner">
+        <div class="ask-headline">
+          Raising <em>$700K.</em><br>
+          90 days to first harvest.
+        </div>
+        <div class="use-of-funds">
+          <div class="fund-card">
+            <span class="fund-pct">35%</span>
+            <p class="fund-label">Starter kit supply chain &amp; first 8,000 units</p>
+          </div>
+          <div class="fund-card">
+            <span class="fund-pct">28%</span>
+            <p class="fund-label">WhatsApp platform &amp; advisory content production</p>
+          </div>
+          <div class="fund-card">
+            <span class="fund-pct">22%</span>
+            <p class="fund-label">Cooperative onboarding &amp; community mobilization</p>
+          </div>
+          <div class="fund-card">
+            <span class="fund-pct">15%</span>
+            <p class="fund-label">IPB research partnership &amp; agronomy validation</p>
+          </div>
+        </div>
+        <p style="font-size:15px;color:rgba(255,255,255,0.55);margin-bottom:20px;">Seeking lead investors aligned with climate resilience and emerging-market impact:</p>
+        <div class="investors-target">
+          <div class="inv-pill">YCombinator</div>
+          <div class="inv-pill">TechStars</div>
+          <div class="inv-pill">Dogpatch Labs</div>
+          <div class="inv-pill">BlackRock Capital</div>
+          <div class="inv-pill">Acumen Fund</div>
+          <div class="inv-pill">AgFunder</div>
+        </div>
+      </div>
+      <div class="counter">09 / 10</div>
+    </div>
+
+    <!-- SLIDE 10: LESSONS LEARNED -->
+    <div class="slide bg-dark" id="s10">
+      <div class="slide-inner">
+        <div class="lessons-headline">
+          Lessons Learned.<br>
+          <em>From algorithm to field.</em>
+        </div>
+        <div class="lessons-grid">
+          <div class="lesson">
+            <span class="lesson-num">Lesson 01 — Natural Selection Works</span>
+            <h3>Constraints unlock creativity</h3>
+            <p>Five random parameters (Indonesia, banana, camel, ice skate, cactus) produced a more original idea than any brief we could have written. Randomness, structured into a pipeline, is a creative superpower.</p>
+          </div>
+          <div class="lesson">
+            <span class="lesson-num">Lesson 02 — The Arena is Honest</span>
+            <h3>Good ideas don't survive bad execution windows</h3>
+            <p>Moai was intellectually the most brilliant concept in the cohort. It lost because $100K and 90 days cannot validate it. The strength of an idea must be matched to its executable moment.</p>
+          </div>
+          <div class="lesson">
+            <span class="lesson-num">Lesson 03 — Distribution is the Product</span>
+            <h3>WhatsApp was the insight, not cactus</h3>
+            <p>The xerophytic science is real, but the decision to run advisory through WhatsApp — eliminating app adoption risk entirely — is what made Duri fundable. Channel is often more defensible than technology.</p>
+          </div>
+          <div class="lesson">
+            <span class="lesson-num">Lesson 04 — Biology Can Distribute</span>
+            <h3>The cactus is a go-to-market strategy</h3>
+            <p>Opuntia cuttings propagate annually. The product physically seeds its own distribution. When your physical product does your sales work, your CAC compounds down instead of up.</p>
+          </div>
+          <div class="lesson">
+            <span class="lesson-num">Lesson 05 — Parallel Thinking Pays</span>
+            <h3>Five concurrent worlds, one winner</h3>
+            <p>Running five independent pipelines in parallel — not sequentially — produced richer comparative insight. The quality of the winner is a function of the quality of the field it competed against.</p>
+          </div>
+          <div class="lesson">
+            <span class="lesson-num">Lesson 06 — Impact and Revenue Align</span>
+            <h3>The best social outcomes are commercially inevitable</h3>
+            <p>A farmer who survives drought keeps buying advisory subscriptions. The financial model doesn't fight the mission — it is the mission. When LTV and human dignity point the same direction, you have something real.</p>
+          </div>
+          <div class="lesson">
+            <span class="lesson-num">Lesson 07 — Wild Cards Carry Signal</span>
+            <h3>The cactus was the wild card. It became the company.</h3>
+            <p>The 🌵 parameter felt like noise. It became the core technology, the brand identity, the distribution mechanism, and the name of the product. Constraints that feel arbitrary often aren't.</p>
+          </div>
+        </div>
+      </div>
+      <div class="counter">10 / 10</div>
+    </div>
+
+  </div><!-- /slides -->
+
+  <script>
+    // Smooth dot-based navigation
+    const dots = document.querySelectorAll('.dot');
+    const slides = document.querySelectorAll('.slide');
+    let current = 0;
+
+    function goToSlide(n) {
+      current = Math.max(0, Math.min(slides.length - 1, n));
+      slides[current].scrollIntoView({ behavior: 'smooth' });
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    dots.forEach(d => {
+      d.addEventListener('click', () => goToSlide(parseInt(d.dataset.slide) - 1));
+    });
+
+    // Intersection observer to track active slide
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const idx = Array.from(slides).indexOf(e.target);
+          current = idx;
+          dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+        }
+      });
+    }, { threshold: 0.5 });
+
+    slides.forEach(s => observer.observe(s));
+
+    // Keyboard navigation
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') goToSlide(current + 1);
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') goToSlide(current - 1);
+    });
+  </script>
+
+</body>
+</html>
